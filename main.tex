@@ -1,0 +1,1179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},
+  pdftitle={Covering parallel sections in four dimensions by three sets of smaller diameter}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\title{Covering parallel sections in four dimensions\\
+       by three sets of smaller diameter}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $K\subset\R^4$ be compact with diameter $D>0$. We characterize
+when one direction can be chosen so that every hyperplane perpendicular
+to it cuts out a set coverable by three sets of diameter less than $D$.
+The only obstruction is that the convex hull of $K$ is a four-dimensional
+ball. Whenever such a direction exists, it also works for slabs of a
+fixed positive width with a uniform diameter bound below $D$.
+If $H$ is the greatest distance between lines carrying diameter
+chords, a section parallel to a prescribed diameter chord admits
+such a cover whenever its distance in height from the chord exceeds
+$(\sqrt2-1)H/2$. This bound is sharp. The main ingredient
+is a criterion for a compact set in $\R^3$. Three smaller sets suffice
+if some plane projection separates the convex hulls of the two parts
+of every complete bipartite subgraph of the diameter graph.
+\end{abstract}
+
+\section{Parallel sections and a projection criterion}
+
+Let $K$ be a compact set in $\R^4$ of diameter $D>0$. For a unit vector
+$e$ and $s\in\R$ write
+\[
+ K_e(s)=\{x\in K:e\cdot x=s\},\qquad
+ K_e(s,\delta)=\{x\in K:|e\cdot x-s|\le\delta\}.
+\]
+We compare all diameters with $D$, even when the section itself has
+smaller diameter. A cover by at most three sets of diameter strictly
+less than $D$ will be called a \emph{strict three-cover}. Taking
+closures and then intersecting with a compact set being covered
+gives compact pieces with the same bounds. Assigning each point
+to the first piece containing it and discarding empty pieces gives
+a partition.
+
+\begin{theorem}\label{thm:main}
+The following statements are equivalent.
+\begin{enumerate}
+\item The convex hull of $K$ is not a closed four-dimensional Euclidean ball.
+\item There is a unit vector $e$ such that $K_e(s)$ has a strict
+three-cover for every real $s$.
+\item There are a unit vector $e$ and numbers $\delta,\eta>0$ such
+that, for every real $s$, $K_e(s,\delta)$ is covered by at most three
+compact sets of diameter at most $D-\eta$.
+\end{enumerate}
+Any direction in the second statement also works in the third.
+\end{theorem}
+
+The constants may depend on $K$ and $e$, and the covers on $s$. In particular, colours assigned on
+different slabs need not agree on their overlap. This leaves open
+the problem of partitioning an arbitrary bounded set of positive
+diameter in $\R^4$ into at most five parts of strictly smaller diameter.
+
+A \emph{diameter chord} joins two points of $K$ at distance $D$.
+Its interior need not lie in $K$. Write $H$ for the maximum distance
+between the affine lines carrying two diameter chords, allowing the
+two chords to coincide. We will see that the maximum exists. A chord
+is \emph{horizontal} for $e$ if its endpoints have the same height
+$e\cdot x$.
+
+\begin{theorem}\label{thm:offset}
+Fix $e$ and a horizontal diameter chord at height $s_0$. Then $K_e(s)$
+has a strict three-cover whenever
+\[
+                |s-s_0|>\kappa H,\qquad \kappa=\frac{\sqrt2-1}{2}.
+\]
+If $H>0$, one can choose $e$ with two horizontal diameter chords
+whose heights differ by $H$. For this $e$ every section has a strict
+three-cover. For a single prescribed chord the bound is sharp,
+with failure possible at equality even for a six-point set with
+$H>0$.
+\end{theorem}
+
+Our main tool concerns compact sets in three dimensions. The
+\emph{diameter graph} joins pairs at distance equal to the diameter.
+For a complete bipartite subgraph we require all edges between the
+two parts and allow additional edges within either part.
+
+\begin{theorem}[Projection criterion]\label{thm:projection}
+Let $L\subset\R^3$ be compact of diameter one. Suppose there is an
+orthogonal projection $P$ onto a plane such that for all nonempty
+$A,B\subset L$,
+\begin{equation}\label{eq:sep}
+  |a-b|=1\quad(a\in A,\ b\in B)
+  \quad\Longrightarrow\quad
+  \conv(PA)\cap\conv(PB)=\varnothing.
+\end{equation}
+Then $L$ is covered by at most three compact sets of diameter strictly
+less than one.
+\end{theorem}
+
+Three sets can be necessary even if $L$ has interior. Take the vertices
+of a unit equilateral triangle centred at the origin in the projection
+plane and add the closed ball of radius $1/10$ centred at the origin.
+Only the three sides attain the diameter, and each vertex projects
+outside the opposite side.
+
+\subsection*{The finite case and the issue of strict diameter}
+
+For a finite $K$ the existence of a direction in Theorem~\ref{thm:main}
+is elementary. Choose it to give distinct heights to distinct points.
+The prescribed chord in Theorem~\ref{thm:offset} imposes an additional
+constraint. There is also a finite antecedent for
+Theorem~\ref{thm:projection}, which we explain to distinguish the
+compactness issue from the graph colouring problem.
+
+First recall why there is no continuous odd map $S^2\to S^1$.
+Along an equator a continuous real argument of such a map changes
+by an odd multiple of $\pi$ over each half-turn. The multiple is
+constant by continuity, so the winding number is odd. Extension
+over a hemisphere forces winding number zero.
+
+Suppose the diameter graph of a finite set of diameter one in
+$\R^3$ cannot be coloured with three colours. Pass to an inclusion-minimal vertex set
+with this property. Its diameter is still one, and it has $n\ge4$
+vertices. Its graph is vertex-critical of chromatic number four,
+since after deleting a vertex one can use three colours and give the
+deleted vertex a fourth. By L\'opez-Campos, Oliveros and Ram\'irez
+Alfons\'in \cite[Theorem~8, p.~21, see also Theorem~1]{LOR} the
+configuration is extremal for the V\'azsonyi problem, with $2n-2$
+diameter pairs. By Dam\'asdi \cite[Lemma~5.1(a), p.~10]{D2} the
+graph is a simple non-bipartite quadrangulation of the projective
+plane. Its lift to the sphere is the bipartite double cover, with
+antipodes interchanging the signs of the bipartition
+\cite[Lemma~4.5]{D1}. For related topological arguments see
+Kaiser and Stehl\'ik \cite[Sections~3--4]{KS}.
+
+Under \eqref{eq:sep} we could map this lifted quadrangulation to
+$S^1$ as follows. At the midpoint of a lifted edge from a positive
+copy of $a$ to a negative copy of $b$ put the unit vector in the
+direction $P(a-b)$. At each vertex all the incident midpoint images
+lie in an open semicircle by separation of the vertex from its
+neighbours. Map the vertex to the centre of that semicircle, making
+antipodal choices in pairs, and map the half-edges by short arcs.
+On a face the two half-edges through each corner can be deformed
+within its semicircle, fixing their outer ends, to the short arc
+between the adjacent midpoint images. All four midpoint images
+lie in a common open semicircle by \eqref{eq:sep} for the alternating
+parts of the face. Thus the boundary has winding number zero.
+Extending across faces in antipodal pairs gives the impossible odd
+map. This proves the finite implication using the cited results.
+
+For an infinite set satisfying \eqref{eq:sep}, compactness of the
+product of the finite colour spaces now gives a three-colouring of the
+diameter graph. A graph colouring alone gives no uniform diameter bound.
+For instance, even two colours suffice for the diameter graph of a
+round two-sphere, which does not satisfy \eqref{eq:sep} for any plane.
+The graph consists of antipodal pairs, yet
+three closed sets covering the sphere cannot all avoid such pairs.
+Indeed, for a closed cover $F_1,F_2,F_3$ of $S^2$ put
+$d_i(u)=\dist(u,F_i)$, using the constant one for an empty set.
+If each $F_i$ avoids antipodal pairs, the vector
+\[
+                 (d_i(u)-d_i(-u))_{i=1}^3
+\]
+has both a positive and a negative coordinate at every $u$.
+Projecting onto $(1,1,1)^\perp$ and normalizing gives an odd map
+$S^2\to S^1$. Conversely, four sets suffice. Use the four closed
+regions where the inner product with a specified vertex of an
+inscribed regular tetrahedron is maximal. None contains an antipodal
+pair since the vertex differences span $\R^3$.
+
+We first deduce the section results from Theorem~\ref{thm:projection}
+in Section~\ref{sec:geometry} and illustrate its use for bodies of
+constant width in Section~\ref{sec:shadow}.
+Sections~\ref{sec:arcs}--\ref{sec:limit} then prove the criterion
+directly for compact sets, independently of the finite results cited
+above. The proof controls all edges sufficiently close to the diameter.
+
+\section{The geometry of diameter chords}\label{sec:geometry}
+
+By rescaling we take $D=1$. For two fixed diameter chords with midpoints
+$m_1,m_2$, project $m_1-m_2$ orthogonally onto the common orthogonal
+complement of their directions. The length of this projection is the
+distance between the two lines. It is also the maximum absolute height
+difference over all unit vectors $e$ making both chords horizontal.
+The set of such triples of two chords and a direction is compact, so
+the maximum $H$ over all pairs exists. The four squared distances
+from an endpoint of one chord to an endpoint of the other have
+average $|m_1-m_2|^2+1/2$. Thus
+\begin{equation}\label{eq:hbound}
+                         0\le H\le 1/\sqrt 2.
+\end{equation}
+
+\subsection{A section at a given distance from a chord}
+
+Translate a horizontal diameter chord to $Q_\pm=\pm n/2$ with
+$|n|=1$ and $n\perp e$. Let $P$ be orthogonal projection onto
+$\{e,n\}^\perp$. On each horizontal hyperplane this is a plane
+projection along $n$, after a translation.
+
+\begin{lemma}\label{lem:variance}
+Suppose $h=|s|>0$ and there are nonempty sets $U,V\subset K_e(s)$
+with $|x-y|=1$ for all $x\in U$, $y\in V$ and
+$\conv(PU)\cap\conv(PV)\ne\varnothing$. Then $h\le\kappa H$.
+\end{lemma}
+
+\begin{proof}
+Represent a common projected point by two convex combinations,
+using the smallest possible total number of points. At most four
+are needed. Indeed, the two weight sums and equality of the two
+plane coordinates impose four linear constraints. With more variables
+one could move in a nonzero null direction until some positive weight
+vanishes, keeping all weights nonnegative.
+
+Write $X,Y$ for the two barycentres in $\R^4$ and $A,B$ for their
+respective variances. For the first combination we have
+\[
+ X=\sum_i p_i x_i,\qquad
+ A=\sum_i p_i|x_i-X|^2
+   =\tfrac12\sum_{i,j}p_ip_j|x_i-x_j|^2
+   \le\tfrac12\Big(1-\sum_i p_i^2\Big).
+\]
+The same holds on the other side. Thus either $A,B\le 1/4$, or
+one vanishes and the other is at most $1/3$. Averaging all squared
+cross-distances with the product weights gives
+\[
+              |X-Y|^2=1-A-B.
+\]
+As $PX=PY$ and the heights are equal, reverse $n$ if necessary
+to write $X-Y=rn$ with $r=\sqrt{1-A-B}$. Averaging squared
+distances to $Q_-$ on the first side and to $Q_+$ on the second
+gives $|X-Q_-|^2\le 1-A$ and $|Q_+-Y|^2\le 1-B$. Each vector has
+height component of magnitude $h$. Adding their $n$-components gives
+\[
+       1+r\le\sqrt{1-A-h^2}+\sqrt{1-B-h^2}.
+\]
+The right side decreases with $h\ge0$. At
+$h_*=\sqrt{AB}/(1+r)$ the first radical equals $1-A/(1+r)$,
+as follows by squaring and using $A+B=1-r^2$. The analogous formula
+for the second gives a sum of $1+r$. Consequently
+\begin{equation}\label{eq:ab}
+                 0<h\le \frac{\sqrt{AB}}{1+r}.
+\end{equation}
+
+Both variances are positive, so each side uses exactly two points.
+Write them as $x_\pm=m_x\pm u$ and $y_\pm=m_y\pm v$, with
+$a=|u|$, $b=|v|$. The four equations
+$|m_x-m_y\pm u\pm v|^2=1$ with independent signs give pairwise
+orthogonality of $m_x-m_y,u,v$ by subtraction. Also
+$A\le a^2\le1/4$ and $B\le b^2\le1/4$, since
+$A=a^2-|X-m_x|^2$ and $B=b^2-|Y-m_y|^2$.
+
+Now use a different height direction
+\[
+                e'=\frac{b(u/a)+a(v/b)}{\sqrt{a^2+b^2}}.
+\]
+The chords $x_+y_+$ and $x_-y_-$ are horizontal for $e'$ since
+$e'\cdot u=e'\cdot v$ and $e'\cdot(m_x-m_y)=0$. Their heights
+give the lower bound
+\[
+             H\ge\frac{2ab}{\sqrt{a^2+b^2}}
+               \ge\frac{2\sqrt{AB}}{\sqrt{A+B}},
+\]
+where the last comparison follows by taking reciprocal squares.
+Combining this with \eqref{eq:ab} gives
+\[
+ h\le\frac{\sqrt{A+B}}{2(1+\sqrt{1-A-B})}\,H
+    \le\frac{\sqrt{1/2}}{2(1+\sqrt{1/2})}\,H=\kappa H .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:offset}]
+A nonempty section of diameter less than one needs just one piece.
+At distance greater than $\kappa H$, a section of diameter one
+satisfies \eqref{eq:sep} by Lemma~\ref{lem:variance}. Apply
+Theorem~\ref{thm:projection} in its affine three-space. When $H>0$,
+take a maximizing triple as above. Every height differs from at least
+one of the two chord heights by at least $H/2>\kappa H$.
+
+To see sharpness, complete $e,n$ to an orthonormal basis $e,n,u,v$.
+Put $h_0=(2-\sqrt2)/4$. In addition to $Q_\pm$ take
+\[
+ x_\pm=-h_0 e+\tfrac{\sqrt2}{4}n\pm u/2,\qquad
+ y_\pm=-h_0 e-\tfrac{\sqrt2}{4}n\pm v/2 .
+\]
+These four points form a regular unit tetrahedron. Their greatest
+squared distance to either $Q_\pm$ is
+\[
+             h_0^2+(1/2+\sqrt2/4)^2+1/4=1 .
+\]
+The six points span $\R^4$ affinely. The two horizontal chords
+$x_+y_+$ and $x_-y_-$ for direction $(u+v)/\sqrt2$ give
+$H\ge1/\sqrt2$, hence equality by \eqref{eq:hbound}. For the
+original direction $e$ the tetrahedron lies at distance
+$h_0=\kappa H$ from the prescribed chord $Q_-Q_+$ and requires
+four pieces. Its obstruction persists if one takes the convex hull
+of all six points. This gives a body with interior, still of diameter
+one and still with $H=1/\sqrt2$ by \eqref{eq:hbound}.
+\end{proof}
+
+\subsection{Intersecting lines and the ball}
+
+We give a direct argument for $H=0$. A related result of
+Ko\l odziejczyk \cite[Theorem~2, pp.~80--81]{Kol} concerns a compact
+convex set of diameter one in $\R^n$. If the relative interior of each
+unit segment meets a fixed affine $k$-plane in exactly one point,
+$n-k+1$ smaller pieces suffice. For unit segments with a common point,
+the corollary on p.~81 and the appendix on pp.~85--86 give the
+missing-direction criterion and the exception of the Euclidean ball
+for a partition into $n$ smaller pieces. Here the initial condition
+is pairwise intersection of the \emph{lines}, and we seek one direction
+for all sections of a possibly nonconvex set. We include the reduction
+to concurrent segments and the rigidity argument.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Theorem~\ref{thm:offset} gives (2) when $H>0$. Assume $H=0$.
+Distinct lines carrying diameter chords then intersect, so either
+all the lines are coplanar or all pass through one point. Indeed,
+two intersecting lines determine a plane. Any line outside that
+plane meeting both passes through their intersection. If there is
+such an outside line, all the lines in the plane meet it there too.
+
+In the coplanar case, including the case of just one line, choose
+$e$ parallel to the plane. In any section all horizontal diameter
+chords lie on a single line. A subset of a line of diameter at most
+one has at most one unordered pair at distance one. If there is such
+a pair, split the compact section by the two closed half-spaces of
+its perpendicular bisector. Neither piece contains the pair, so both
+have diameter less than one. With no such pair, compactness already
+gives the bound.
+
+In the remaining case put the common point at the origin. Every
+diameter chord contains it. Otherwise some chord has endpoints
+$tu,(t+1)u$ for $t>0$ and a unit vector $u$. Comparison with both
+endpoints confines all of $K$ to $t\le u\cdot x\le t+1$. A chord on
+any other line therefore also misses the origin, with endpoints
+$sv,(s+1)v$ for $s>0$ and a unit vector $v$. Comparing the two slabs
+gives $t\le s(u\cdot v)$ and $s\le t(u\cdot v)$, impossible on
+distinct lines.
+
+If the origin is an endpoint of one diameter chord, it must be an
+endpoint of every one. Otherwise it is a strict convex combination
+of the endpoints of another chord, so its squared distance to the
+other end of the first chord is strictly less than one by strict
+convexity. The parts of $K$ given by $|x|\le1/4$ and $|x|\ge1/4$
+are then compact and contain no diameter pair. This suffices even
+for the whole set.
+
+Suppose now the origin is interior to every chord. If some line of
+direction $n$ through it carries no diameter chord, choose any unit
+$e\perp n$. Only the central section can contain a diameter pair.
+In that section project along $n$ onto $\{e,n\}^\perp$. Every
+diameter pair projects to nonzero vectors on opposite rays. Pull
+back three closed sectors of angle $2\pi/3$ covering the plane.
+Their traces on the section are compact and each misses at least
+one endpoint of every diameter pair.
+
+Finally, if every direction $u$ occurs, write the chord on its line
+as having endpoints $\ell(u)u$ and $(\ell(u)-1)u$. They realize
+the two support values in direction $u$ since their projections
+differ by one. The endpoints are unique by comparison with one
+another. For unit vectors $u,v$ we have
+\[
+    \ell(v)\,u\cdot v\le\ell(u),\qquad
+    \ell(u)\,u\cdot v\le\ell(v).
+\]
+Writing $R=\max_{x\in K}|x|$ gives
+$|\ell(u)-\ell(v)|\le R|u-v|^2/2$. Subdivide a great-circle arc of
+length $l$ joining $u,v$ into $j$ equal parts and sum this estimate
+to obtain $Rl^2/(2j)$ as an upper bound. Thus $\ell$ is constant,
+necessarily $1/2$ since $\ell(u)+\ell(-u)=1$. The support bounds
+confine $K$ to the closed ball of radius $1/2$ and $K$ contains
+its whole boundary. This proves (1) implies (2).
+
+Conversely, if $\conv K$ is a four-dimensional ball, its radius
+is $1/2$, since taking convex combinations cannot increase the
+diameter. Compactness of $K$ gives a maximizer in every direction.
+By uniqueness of support points of the ball its entire boundary
+lies in $K$. Every central hyperplane therefore contains a round
+two-sphere of diameter one in its section. The antipodal obstruction
+in Section~1 rules out (2).
+
+Clearly (3) implies (2). If (2) holds but (3) fails for that same
+$e$, take a sequence of bad slabs with $\delta=\eta=1/j$. They
+are nonempty, so their central heights are bounded and converge
+along a subsequence to some $s$. The section $K_e(s)$ is nonempty
+by compactness. Take a strict three-cover of this section by compact
+pieces and enlarge them to small closed neighbourhoods in $\R^4$
+still of diameter less than one. Eventually these cover the bad
+slabs intersected with $K$, since otherwise some sequence of uncovered
+points would accumulate in $K_e(s)$ outside the interiors of all
+the neighbourhoods. Their diameters are eventually less than
+$1-1/j$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:closure}
+For a bounded $X\subset\R^4$ of positive diameter $D$, the uniform
+slab conclusion of Theorem~\ref{thm:main}(3), with $X$ in place of
+$K$, holds if and only if its closed convex hull is not a closed
+four-dimensional ball.
+\end{corollary}
+
+\begin{proof}
+Apply the theorem to $K=\overline X$, which has the same diameter.
+Its convex hull is compact (each convex combination needs at most
+five points), hence equals the closed convex hull of $X$. Conversely,
+if the slab conclusion holds for $X$, each $K_e(s)$ lies in the
+closure of $X_e(s,\delta)$ since $\delta>0$. A finite union of
+compact covering pieces contains that closure. Thus (2) holds for
+$K$.
+\end{proof}
+
+Here the compact covering sets may contain points outside $X$.
+The equivalence in Corollary~\ref{cor:closure} fails for sections
+of zero width. Let $X$ be
+a countable dense subset of $S^3$. Choose $e$ outside the countable
+union of great two-spheres perpendicular to nonzero differences of
+points of $X$. Then each section has at most one point, although the
+closed convex hull is the unit ball.
+
+\section{An application to shadow boundaries}\label{sec:shadow}
+
+The projection criterion also recovers the following known
+classification. L\'opez-Campos and Oliveros posed it in
+\cite[Conjecture~1]{LO}, with the edge length understood to be
+the full diameter as in \cite[pp.~2--3, 5, 15]{LO}. Pullagurla \cite[Theorem~1]{Pull}
+proved it with three \emph{closed arcs} in the nonexceptional
+case. Chen \cite[Theorem~1.1 and Section~6]{Chen} proved a
+classification by horizontal illumination and deduced the same
+diameter result. We give a proof of the covering numbers alone.
+
+Let $S\subset\R^3$ be a convex body of constant width one, after
+rescaling, and $u$ a unit vector. Here horizontal means perpendicular
+to $u$, and height means $u\cdot x$. The shadow boundary $\Sigma$
+consists of the points of $S$ on supporting lines parallel to $u$.
+Call a unit regular tetrahedron \emph{exceptional} if the line
+joining the midpoints of two opposite edges is parallel to $u$.
+
+\begin{corollary}\label{cor:shadow}
+Every compact subset of $\Sigma$ containing no full vertex set of
+an exceptional tetrahedron has a strict three-cover relative to
+diameter one. The minimum number of sets of diameter less than one
+covering $\Sigma$ is three, except when $S$ contains an exceptional
+tetrahedron, in which case it is four.
+\end{corollary}
+
+\begin{proof}
+Every pair of points of $S$ is at distance at most one by the width
+in its own direction. For a unit vector $v$, take points on
+the two opposite support planes normal to $v$. Subtracting the lower
+from the upper in the $v$-coordinate gives a vector with component
+one along $v$, so the vector is $v$. Thus the support point $x(v)$ is
+unique and $x(v)-x(-v)=v$. It depends continuously on $v$ by
+compactness. The image under $x$ of the unit circle in $u^\perp$
+is precisely $\Sigma$. Indeed, a supporting line can be separated
+from the interior by a plane which necessarily contains the line.
+Conversely, the line through $x(v)$ parallel to $u$ stays in the
+support plane when $v\perp u$. Thus $\Sigma$ is compact of diameter one.
+A strict two-cover would pull back after closure to two closed sets
+covering the circle, neither containing antipodal points. They cannot
+meet, as the antipode of a common point would be missed. Both must
+be nonempty, contradicting connectedness.
+
+For $a\in\Sigma$ take a unit $p_a\perp u$ with $x(p_a)=a$.
+As $a-p_a\in S$, comparison with this point gives
+\[
+             p_a\cdot(a-z)\ge |a-z|^2/2\qquad(z\in S).
+\]
+Suppose a compact subset of $\Sigma$ fails to have a strict
+three-cover. Its diameter is one. By Theorem~\ref{thm:projection}
+the projection along $u$ fails \eqref{eq:sep}. As in Lemma~\ref{lem:variance},
+take nonempty parts $A,B$ with all cross-distances one and
+$|A|+|B|\le4$, and positive weights $\lambda_a,\mu_b$ summing to
+one on each part and giving equal projected barycentres.
+Suppose $|A|\le2$ and choose $a$ of maximum weight in $A$. Then
+\[
+ 0=p_a\cdot\left(\sum_{a'\in A}\lambda_{a'}a'
+                    -\sum_{b\in B}\mu_b b\right)
+   \ge \tfrac12-\sum_{a'\ne a}\lambda_{a'}|a'-a|
+   \ge \tfrac12-(1-\lambda_a)\ge0 .
+\]
+Equality forces two equally weighted points $a,a'$ with
+$a-a'=p_a$. Now $|B|\le2$, so the same holds for $B$. These
+four vertices form a unit regular tetrahedron whose two distinct
+edge midpoints have the same projection, proving the first assertion.
+
+An exceptional tetrahedron in $S$ has its indicated edges horizontal
+by orthogonality to the line of midpoints. Their endpoints are
+opposite support points, hence belong to $\Sigma$ and require four
+pieces. For fixed $u$ this vertex set is unique. We use the
+midpoint estimate of \cite[p.~2]{Pull}. For any
+two horizontal unit chords $m\pm v/2$ and $m'\pm w/2$, averaging
+the squared distances between ends of like signs and then between
+ends of unlike signs gives
+\[
+                 |m-m'|^2\le(1-|v\cdot w|)/2 .
+\]
+Each point of $\Sigma$ lies on such a chord. The exceptional edges
+have height difference $1/\sqrt2$ by averaging the four unit
+cross-distances. Their heights must therefore be the highest and
+lowest of all these chords. Comparing any highest chord to the
+fixed lowest one forces the same projected midpoint and perpendicular
+directions. Since $u^\perp$ is two-dimensional this determines the
+highest chord uniquely. Likewise the lowest chord is unique.
+
+Take the part of $\Sigma$ within distance $1/4$ of one tetrahedron
+vertex as a single piece. The compact part at distance at least
+$1/4$ omits that vertex, hence admits a strict three-cover by
+the first assertion. This gives the upper bound of four.
+\end{proof}
+
+A ball illustrates the three-piece case. A Meissner tetrahedron
+retains the four vertices of its initial regular tetrahedron
+\cite[pp.~5--6]{LO}, giving the four-piece case in the indicated
+directions.
+
+\section{Directions and colourings in three dimensions}\label{sec:arcs}
+
+We now prove Theorem~\ref{thm:projection}. The key difficulty is that
+a sequence of walks with edge lengths tending uniformly to one may
+have unbounded numbers of steps. We first express failure of a
+three-cover by a closed walk with large winding compared with its
+length. A local test on three consecutive arcs will allow us to cut
+such a walk into pieces and retain a bounded number of steps before
+passing to exact unit distances. We will then reduce the obstruction
+to at most five changes between spherical convex sets.
+
+Fix $L$ as in the theorem. Choose a unit normal $p$ to the projection
+plane, which we take to be $p^\perp$. Call vectors in $p^\perp$
+horizontal and orient that plane. Longitude on $S^2\setminus\{\pm p\}$
+means the argument of the horizontal projection. We use its
+continuous real increment along a path, independent of the starting
+representative. The winding number of a closed path is its longitude
+increment divided by $2\pi$.
+
+\subsection{Near-diameter edges}
+
+Call $yz$ an \emph{exact edge} if $|y-z|=1$. For $0<\epsilon<1$ put
+\[
+       G_\epsilon=\{(y,z)\in L^2: |y-z|\ge 1-\epsilon\},
+       \qquad n_{yz}=\frac{y-z}{|y-z|}\quad (y\ne z).
+\]
+We regard edges as available in both directions. There exists an
+$\epsilon>0$ for which the two projected convex hulls in
+\eqref{eq:sep} have distance at least $\epsilon$ whenever
+$A\times B\subset G_\epsilon$. Otherwise choose $\epsilon\downarrow0$
+and projected convex combinations at distance less than $\epsilon$.
+In the plane at most three terms per combination suffice, by eliminating
+weights using the two coordinates and the weight sum. Pass to limits
+of the points and weights by compactness, discarding zero weights.
+This contradicts \eqref{eq:sep}. Fix such an $\epsilon$.
+
+On the compact set of vertices incident with $G_\epsilon$ choose
+horizontal unit vectors $c_y$, depending continuously on $y$, with
+\begin{equation}\label{eq:centre}
+                  c_y\cdot n_{yz}>0\qquad ((y,z)\in G_\epsilon).
+\end{equation}
+Indeed, separate $Py$ from the convex hull of its projected
+neighbours. A fixed separating vector works throughout some relative
+neighbourhood of $y$, since any counterexamples approaching $y$
+have a convergent subsequence of neighbours and the edge relation
+is closed. Take a finite such cover and add the vectors weighted
+by distance to the respective relative complements (weight one
+for an empty complement). At each vertex the sum still has strictly
+positive dot product with every outgoing direction. Normalize it.
+By compactness the left side of \eqref{eq:centre} has a positive
+lower bound on $G_\epsilon$.
+
+For a walk $y_0,\ldots,y_{m+1}$ in $G_\epsilon$ choose alternating
+signs $\sigma_j=(-1)^j\sigma$ with $\sigma=\pm1$. At each internal
+vertex use the short great-circle arc
+\begin{equation}\label{eq:arc}
+ \gamma_j:\quad \sigma_j n_{y_j y_{j-1}}\ \longrightarrow
+                 \sigma_j n_{y_j y_{j+1}} .
+\end{equation}
+The end of one arc is the start of the next. The endpoints, and
+hence the whole arc, are in the open hemisphere centred at
+$\sigma_j c_{y_j}$. These arcs avoid the poles uniformly by
+compactness. We allow a constant arc and repeated vertices.
+The arc, its length $\ell_j$, its midpoint and its longitude increment
+$\omega_j$ vary continuously with the vertices for fixed signs.
+For example, normalizing the linear interpolation of the two
+endpoints parametrizes the arc and gives its midpoint at parameter
+$1/2$. The longitude within the hemisphere has a branch in an open
+interval of length $\pi$, so $|\omega_j|<\pi$. Reversing all signs
+preserves the increments.
+
+\subsection{From shortest paths to a closed walk}
+
+Let $\alpha(y,z)\in(-\pi/2,\pi/2)$ be the signed angle from $c_y$
+to $Pn_{yz}$. Put
+\[
+ d(y,z)=\alpha(y,z)-\alpha(z,y),\qquad
+ \omega_j=\alpha(y_j,y_{j+1})-\alpha(y_j,y_{j-1}).
+\]
+The second formula follows from the hemisphere just described.
+The first quantity is antisymmetric and gives the angle from
+$c_y$ to $-c_z$ modulo $2\pi$. On a closed walk, taking the arcs
+cyclically, $\sum d=\sum\omega_j$ by reindexing. We traverse a
+closed walk twice whenever necessary to make the alternating signs
+cyclic. After doubling, the arcs form a closed path on the sphere.
+
+\begin{lemma}\label{lem:walk}
+If $L$ has no strict three-cover, then for every $0<\eta\le\epsilon$
+there is a closed walk in $G_\eta$ whose doubled spherical path has
+$m$ arcs and winding number $w$ with $m<6w$.
+\end{lemma}
+
+\begin{proof}
+Give the directed step $yz$ cost $1-3d(y,z)/\pi$. Suppose that
+for some $\eta$ every closed walk has nonnegative cost. On any
+finite induced subgraph add a source with zero-cost arcs to every
+vertex. Let $F_y$ be the minimum cost to reach $y$ from that source.
+The minimum exists since closed subwalks can be deleted without
+increasing the cost. The two directions of an edge give
+\[
+             |F_z-F_y+3d(y,z)/\pi|\le 1 .
+\]
+Choose real arguments $\theta_y$ of $c_y$, using arbitrary values
+at isolated vertices, and set $s_y=F_y+3\theta_y/\pi$.
+As $\theta_z-\theta_y-d(y,z)$ is an odd multiple of $\pi$, the
+difference $s_z-s_y$ modulo six lies in $[2,4]$. Thus
+$\lfloor s_y/2\rfloor$ modulo three is a proper colouring.
+
+Take a finite $\eta/4$-net in $L$ and colour its induced graph this
+way. Assign each point to a net point within $\eta/4$ and give it
+that colour. Same-coloured net points have distance at most
+$1-\eta$, so each resulting colour class has diameter at most
+$1-\eta/2$. Taking closures gives the forbidden cover. Thus a
+negative closed walk exists. Doubling it and summing the angle
+increments gives $m-6w<0$.
+\end{proof}
+
+The finite colouring step is the sufficiency direction of Minty's
+three-colour criterion in angular coordinates. See
+\cite[Theorem~3.10]{Kost} for the orientation criterion and
+\cite[pp.~3--4]{Yeh} for its relation to circular colourings.
+Indeed, choose $\theta_y\in[0,2\pi)$. Along an edge the two
+arguments differ since $|d(y,z)|<\pi$. Then
+\[
+   d(y,z)=\theta_z-\theta_y-\pi\operatorname{sgn}(\theta_z-\theta_y).
+\]
+Orienting towards increasing argument, nonnegative cost on a cycle
+and its reverse means that at least a third of its edges point
+each way. The direct argument above also supplies the diameter margin
+on passing from a finite net to $L$.
+
+\subsection{Spherical convex sets for exact edges}
+
+We use the direction sets in Swanepoel's proof of the V\'azsonyi
+conjecture \cite[Lemmas~1--3]{Swan}, with a choice of sign.
+The need to check extremality at intersections is discussed by
+Kupavskii \cite[pp.~5--7]{Kup}, who also treats a spherical version
+for finite sets of diameter one on a three-sphere of radius
+greater than $1/\sqrt2$.
+Here the vertices range over a compact set and we keep vertices
+with just one exact neighbour.
+
+For every vertex $y$ with an exact neighbour let
+\[
+ S_y=S^2\cap\operatorname{pos}\{y-z:z\in L,\ |y-z|=1\},
+\]
+where $\operatorname{pos}$ denotes finite nonnegative linear
+combinations. We call $\sigma S_y$ the \emph{star} with label
+$(\sigma,y)$, $\sigma=\pm1$. It is spherically convex, meaning that
+it contains the short arc joining any two of its points, and lies
+in the open hemisphere centred at $\sigma c_y$. A star is a singleton
+exactly when $y$ has just one exact neighbour. The set of pairs
+of labels and points in the corresponding stars is compact. Indeed
+each point of $S_y$ is the normalization of a convex combination of
+at most four generators, by the same weight elimination in three
+coordinates. The norm before normalization is bounded away from
+zero by \eqref{eq:centre}. All constraints before normalization are
+closed on compact sets.
+
+\begin{lemma}\label{lem:stars}
+Different stars of the same sign are disjoint. The intersection
+$S_y\cap(-S_v)$ is empty unless $|y-v|=1$, in which case it consists
+of $y-v$. If both stars are nonsingletons, this point is extreme
+in each, that is, interior to no nonconstant short arc in that star.
+\end{lemma}
+
+\begin{proof}
+For $u\in S_y$ write $tu=\sum_z\lambda_z(y-z)$ as a convex
+combination of exact outgoing directions, $0<t\le1$. If $b$ is
+within distance one of all the $z$ used, expansion of
+$|b-z|^2\le1$ gives
+\begin{equation}\label{eq:support}
+            t u\cdot(y-b)\ge |y-b|^2/2.
+\end{equation}
+Thus $|y-u-b|\le1$, strictly if $t<1$ and $b\ne y$. Also $u$
+uniquely exposes $y$ on $L$, proving disjointness for equal signs.
+
+Suppose $u\in S_y\cap(-S_v)$. The point $b=y-u$ lies within
+distance one of every point of $L$, so the same argument for
+$-u\in S_v$ gives $|v+2u-y|\le1$. Since $|y-v|\le1$, equality
+in the triangle inequality for $2u=(v+2u-y)+(y-v)$ gives $y-v=u$.
+The converse follows from the generators.
+
+If $v$ has an exact neighbour $b\ne y$, then $|y-u-b|=|v-b|=1$.
+Hence every representation of $u$ above has $t=1$. By strict
+convexity of the unit ball the only generator with positive weight
+can be $y-v$. If $u$ were inside a nonconstant arc in $S_y$, express
+it as a positive combination of the two endpoints, expand them in
+generators and rescale the coefficients to sum to one. This would
+give a representation with at least two distinct generators.
+Interchanging the two vertices proves the other extremality.
+\end{proof}
+
+In particular, an interior point of a nonconstant arc of an exact
+walk belongs to just one nonsingleton star, the one carrying that
+arc. This uniqueness will be used at midpoints, where a singleton
+star of the opposite sign may also occur.
+
+\section{Three consecutive arcs and a finite family of discs}
+\label{sec:cuts}
+
+\begin{lemma}\label{lem:three}
+There are $0<\beta<\pi/4$ and $0<\eta_0\le\epsilon$ such that for
+any walk of four edges in $G_{\eta_0}$, its three arcs satisfy
+\[
+ |\omega_1+\omega_2+\omega_3|\ge\pi-\beta
+ \quad\Longrightarrow\quad
+ \ell_2>2\beta\ \text{ and }\ \max(\ell_1,\ell_3)>2\beta .
+\]
+\end{lemma}
+
+\begin{proof}
+Consider first an exact walk with no two consecutive nonconstant
+arcs. If at most one arc is nonconstant the sum has absolute value
+less than $\pi$. Otherwise the middle arc is a point. The two outer
+arcs belong to stars of the same sign meeting at this point, hence
+to the same star by Lemma~\ref{lem:stars}. The entire path then has
+a longitude branch in an open interval of length $\pi$.
+
+If the assertion failed, take counterexamples with both $\beta$ and
+$\eta_0$ tending to zero. Pass to a subsequence with fixed signs and
+all five vertices converging. The limiting walk uses exact edges, has no two consecutive
+nonconstant arcs and has absolute total increment at least $\pi$,
+contrary to the preceding observation.
+\end{proof}
+
+Fix $\beta,\eta_0$ from this lemma. The next construction uses a
+scale $0<\rho<1/4$ which will eventually tend to zero, with $\beta$
+unchanged. Our aim is to cut certain long arcs at their midpoints so
+that every triple with a large increment contains a cut.
+
+\subsection{Small regions for the centres of long arcs}
+
+Let $W$ consist of the middle vertices of triples of points giving
+two consecutive exact edges and an arc of length at least $2\beta$.
+It is compact. Each $y\in W$ has at least two distinct exact
+neighbours in $L$, which need not themselves lie in $W$.
+
+\begin{lemma}\label{lem:regions}
+There are finitely many relatively open sets $U_i$ in $L$ with
+pairwise disjoint closures of diameter less than $\rho$ such that
+each exact edge in $W$ has at least one endpoint in $\bigcup_i U_i$.
+The family may be empty if there are no such edges.
+\end{lemma}
+
+\begin{proof}
+Define the rank of $y$ as the dimension of the span of its exact
+outgoing directions. Any two such directions make angle at most
+$\pi/3$ since their difference has length at most one. Thus all
+points in $W$ have rank at least two.
+
+We show that the rank-three points are at most countable and that
+the points of rank at least two are covered by countably many
+Lipschitz images of bounded subsets of the line. Compare the
+local projection estimate in Kolpakov's proof of Corollary~33
+\cite[p.~49]{Kolp}. Here we can select independent directions
+without requiring independence of all incident directions or a
+uniform separation of neighbours. For $k=2,3$ fix
+independent unit vectors $v_1,\ldots,v_k$ spanning $V$. Write
+$\pi_V$ for orthogonal projection onto $V$ and choose $M$ with
+\[
+                   |\pi_V h|\le M\max_i|v_i\cdot h|.
+\]
+Consider those points at which, for each $i$, some exact outgoing
+direction is within $\xi$ of $v_i$, where $M\xi<1/2$. For two such points $y,b$
+let $h=y-b$. By \eqref{eq:support} an outgoing direction at $y$
+has nonnegative dot product with $h$, and one at $b$ has nonpositive
+dot product. Comparing each to $v_i$ gives
+$|v_i\cdot h|\le\xi|h|$. Thus $|\pi_V h|\le |h|/2$.
+Projection onto $V^\perp$ has a Lipschitz inverse on this set.
+For $k=3$ this leaves at most one point. For $k=2$ the parameter
+set is bounded since $L$ is compact. A countable dense choice of
+independent tuples and rational radii suffices, since near each
+fixed independent tuple the same finite $M$ can be used after
+enlarging it. This proves both assertions.
+
+A rank-two point in $W$ has a star which is a nonconstant closed
+short arc in a great circle. By Lemma~\ref{lem:stars}, its exact
+neighbours in $W$ correspond to distinct extreme points of that
+arc, so there are at most two. A related bound on the number of
+branching neighbours in four dimensions, stated under a rank bound
+of two at every point, appears in Damte's formalization~\cite{Damte}.
+
+For any fixed centre almost every sphere about it meets $W$ in
+at most countably many points. To see this, extend each Lipschitz
+parametrization to the closure of its bounded domain by continuity
+and compose with distance to the centre. For the resulting Lipschitz
+function on a compact subset of the line, split a bounded interval
+containing the domain into $O(n)$ closed intervals of lengths at most
+$1/n$. The sum of the indicators of the images of the domain in
+these intervals has bounded integral independently of $n$, since
+each image has diameter $O(1/n)$. For any value, any finite set
+of its distinct preimages occupies separate intervals for all
+sufficiently large $n$. Thus infinitely many preimages force the
+lower limit of the sums to be infinite. Fatou's lemma excludes
+this for almost every value. Take the countable union over the
+parametrizations.
+
+Cover $W$ by finitely many balls of radius $\rho/8$. Keeping their
+centres, choose radii in $(\rho/8,\rho/3)$ successively so that
+each boundary meets $W$ in at most countably many points, avoids
+rank-three points, and avoids every exact neighbour in $W$ of each
+point of $W$ on an earlier boundary. These extra exclusions remove
+only countably many radii by the rank-two observation. A single
+boundary has diameter less than one. Hence the union of all
+boundaries contains no exact edge in $W$.
+
+From each open ball remove the earlier closed balls and intersect
+with $L$. The resulting open sets in $L$ are disjoint and cover
+every point of $W$ off the boundaries. In particular their union
+contains an endpoint of every exact edge in $W$. Shrink each by
+requiring distance from its relative complement to exceed a common
+small positive number (use distance one to an empty complement).
+This preserves the endpoint property for sufficiently small choices
+by compactness of the set of exact edges in $W$, and gives the
+required disjoint closures.
+\end{proof}
+
+\subsection{Cuts at midpoints}
+
+For each $U_i$ and sign $\sigma$ form the compact set
+$M_{i,\sigma}$ of midpoints of arcs \eqref{eq:arc} of exact walks
+with sign $\sigma$, middle vertex in $\overline U_i$, and length
+at least $\beta$. Omit empty sets. These sets are pairwise disjoint
+since each such midpoint determines its unique nonsingleton star.
+No star can meet two distinct sets. Such a star would have to be
+a nonsingleton and its label would be forced by each midpoint.
+
+For some common $0<\tau\le\rho$ the closed spherical
+$\tau$-neighbourhoods $D_{i,\sigma}$ of these sets have the following
+properties.
+\begin{enumerate}
+\item They are pairwise disjoint and avoid the two poles.
+\item No star meets two distinct neighbourhoods.
+\end{enumerate}
+The first follows by compactness. If the second failed as $\tau$
+decreased to zero, pass to limits of star labels and intersection
+points for a fixed pair of indices. Compactness of the graph of
+the stars gives a star meeting two midpoint sets, a contradiction.
+
+Cover the midpoint sets by finitely many open spherical discs
+$B_1,\ldots,B_N$, each assigned to one $D_{i,\sigma}$ and having
+its closure therein. Take their radii less than $\pi/4$ and small
+enough that each closed disc has a continuous real longitude
+$\theta_j$ on it. Discs assigned to the same neighbourhood may
+overlap. On a walk in $G_\epsilon$ we \emph{cut} an arc at its
+midpoint if its length is greater than $\beta$ and its midpoint
+lies in the union of the open discs. Record just one containing
+disc, say the first. Having a cut is an open condition, even
+though its disc index need not vary continuously.
+
+\begin{lemma}\label{lem:uncut}
+For these fixed choices there is an $\eta_1\in(0,\eta_0]$ such that
+every three consecutive complete uncut arcs in a walk in $G_{\eta_1}$
+satisfy $|\omega_1+\omega_2+\omega_3|<\pi-\beta$. In particular
+any $m$ consecutive complete uncut arcs satisfy
+\begin{equation}\label{eq:cost}
+          m-\frac3\pi\sum_{j=1}^m\omega_j\ \ge\ c m-5,
+                \qquad c=\frac{\beta}{\pi}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If the first assertion fails, take counterexamples with $\eta_1$
+tending to zero and pass to a limiting exact walk of four edges.
+The three arcs remain uncut by openness, and the absolute total
+increment is at least $\pi-\beta$ by continuity. By Lemma~\ref{lem:three} two consecutive arcs have length
+greater than $2\beta$. Their centres form an exact edge in $W$.
+By Lemma~\ref{lem:regions} at least one centre lies in some $U_i$.
+That arc would have been cut, a contradiction. For $m=3a+b$ with
+$0\le b\le2$ group the arcs in triples and use $|\omega_j|<\pi$
+on the remaining $b$ arcs. The cost is at least
+$3a\beta/\pi-2b\ge cm-5$.
+\end{proof}
+
+\section{From a walk to a simple closed curve}\label{sec:curve}
+
+Assume from now on that $L$ has no strict three-cover. We keep
+$\rho$ and the discs fixed throughout this section. The number of
+steps retained in our first limit may depend on this choice.
+
+\subsection{A bounded number of steps}
+
+For each $0<\eta\le\eta_1$ take the doubled closed spherical path
+in Lemma~\ref{lem:walk}. Its total cost, the number of arcs minus
+$3/\pi$ times the longitude increment, is negative. If the entire
+doubled path were uncut, repeating this closed signed path arbitrarily
+many times would contradict \eqref{eq:cost}. In particular there
+is at least one disc.
+
+Consider a segment from a cut at $P\in B_i$ to the next cut at
+$Q\in B_j$, where $i,j$ are the recorded disc indices. Let $k$
+count the junctions between successive arcs on this segment, with
+multiplicity. Since each arc has at most one cut, $k\ge1$. The
+segment consists of two end half-arcs and $k-1$ complete uncut arcs.
+For its longitude increment $\Delta$ define
+\begin{equation}\label{eq:segment}
+   q=\frac{\Delta+\theta_i(P)-\theta_j(Q)}{2\pi}\in\mathbb Z,
+       \qquad \text{segment cost}=k-6q .
+\end{equation}
+The integrality of $q$ follows since $\Delta$ agrees with the endpoint
+argument difference modulo $2\pi$. Over the full path the added
+endpoint terms cancel. The segment costs therefore still sum to
+a negative number. Moreover
+\begin{equation}\label{eq:linear}
+                         k-6q\ge ck-C
+\end{equation}
+for a fixed $C>0$. Indeed, apply \eqref{eq:cost} to the $k-1$
+arcs, use absolute increment less than $\pi$ for each end half,
+and use boundedness of the finitely many longitude branches on
+the closed discs.
+
+Regard each segment as a directed edge from $i$ to $j$ in a
+multigraph on the disc indices. Splitting the closed walk at
+repeated indices yields a negative-cost directed cycle with no
+repeated index, allowing a loop. It has at most $N$ segments, with
+a total $T$ of fewer than $NC/c$ junctions by \eqref{eq:linear}.
+Connect the endpoint of each retained segment to the start of the
+next by the short arc in their common disc. We call these added
+arcs \emph{connectors}. The increment of each is the difference
+of its end and start longitudes in that disc. The resulting closed
+curve therefore has winding number
+\[
+                         w=\sum q,\qquad T<6w .
+\]
+
+Now let $\eta\downarrow0$. After taking a subsequence we can fix
+the cyclic disc indices, the segment lengths in steps, and the signs
+at their starts. Take limits of all vertices defining the arcs,
+including the neighbours needed for the end halves. This is possible
+precisely because $T$ is bounded. We obtain segments of exact walks,
+joined by connectors in the corresponding closed discs. The ends
+of those segments are still midpoints of arcs of length at least
+$\beta$. The connectors may have become constant. Increments
+converge by continuity, so the integer winding number is eventually
+constant and the strict inequality $T<6w$ survives.
+
+\subsection{Counting visits to intersections of stars}
+
+Omit constant arcs, retaining the original count $T$. Among the
+finitely many stars carrying the remaining nonconstant exact arcs,
+mark all intersection points of distinct stars. Each such point is
+extreme in both stars by Lemma~\ref{lem:stars}. Since any point belongs
+to at most one star of each sign, no marked point is interior to
+any nonconstant exact arc of the curve. Connector endpoints are also unmarked,
+being midpoints of nonconstant exact arcs.
+
+If a connector meets a marked point, replace it inside its closed
+disc by two short great-circle arcs avoiding all marked points.
+An intermediate point in the open disc outside the finitely many
+great circles through an endpoint and a marked point in the disc
+suffices. The disc is geodesically convex and has a longitude
+branch, so this change preserves the increment. Every visit to a
+marked point must now occur at a junction of exact arcs in one
+of the segments. There are at most $T$ visits counting multiplicity,
+even if omitting constant arcs has identified several junctions.
+
+Subdivide the piecewise great-circle curve into a walk on a finite
+embedded graph on the sphere. Use all endpoints, crossings and
+marked points on the curve as vertices. For overlapping arcs of
+the same great circle subdivide at all their endpoints, using one
+graph edge for coincident pieces. Each traversal keeps its own
+designation as part of a particular connector or an arc in a
+particular star. Splitting at repeated vertices preserves both
+the sum of signed winding numbers and the total number of visits
+to marks. Indeed each visit can be counted on departure from a
+marked vertex, so each traversal contributes just as before.
+
+The initial visit count is less than $6w$. Some resulting cycle
+therefore has fewer visits than six times its own winding number.
+A backtrack has winding number zero and cannot qualify. The cycle
+is a simple closed curve, so its winding number is $0$ or $\pm1$
+by the winding number theorem for a simple plane curve, applied
+after stereographic projection from a pole. Hence we have a
+simple curve of winding number one with at most five visits.
+
+Between successive marks we may now be using fragments of many
+different original segments. Two facts will control this freedom.
+On any portion with no interior mark, consecutive traversals
+belonging to stars, with no intervening connector, must stay in
+one star. Otherwise the change of label would occur at a mark.
+Also, all connector fragments on that portion belong to a single
+neighbourhood $D_{i,\sigma}$. Indeed, successive connector fragments
+either meet, in which case their neighbourhoods meet, or are joined
+inside a single star which meets both neighbourhoods. Both cases
+force the neighbourhoods to coincide by their construction. This
+does not require a bound on the number of discs visited.
+
+\section{Shrinking the regions}\label{sec:limit}
+
+Let $\rho$ tend to zero and perform the construction anew at each
+scale, retaining the same $\beta$. Pass to a subsequence with a
+fixed number of marked visits on the simple curve. Cut the curve
+at those visits or, if there are none, at a single arbitrary point.
+Each resulting portion has no interior mark. There are at most
+five portions, and we may assume their endpoints all converge
+in cyclic order.
+
+\begin{lemma}\label{lem:limit}
+After passing to a further subsequence, each portion has a fixed
+signed star containing every accumulation point of sequences of
+points on that portion as $\rho\to0$.
+\end{lemma}
+
+\begin{proof}
+Treat one portion at a time. If it uses no connector fragments on
+a subsequence then it lies in a single star at each of these scales.
+Pass to a limit of its labels and use the compact graph of the stars.
+
+Otherwise assume it uses connector fragments at every scale. All
+of them lie in one $D_{i,\sigma}$ at that scale. The index $i$ can
+vary. Fix the sign by a subsequence and choose a point of
+$\overline U_i$ at each scale converging along a subsequence to
+some $y$. Since $\diam\overline U_i<\rho$, every choice of a point
+in this region has the same limit.
+
+For points on the connector fragments every limit $P$ is the
+midpoint of an exact arc of sign $\sigma$ with centre $y$ and
+length at least $\beta$. In fact their distances to $M_{i,\sigma}$
+are at most $\tau\le\rho$. Take convergent subsequences of triples
+defining nearby midpoints. Thus $P$ determines the unique
+nonsingleton star $\sigma S_y$.
+
+For points on the remaining parts of this portion, even at its
+ends, one can reach a connector endpoint within the same star by
+following the portion in one direction up to the first connector
+fragment. Here the endpoint may be that of a fragment created by
+subdivision. Given a convergent sequence of such points, pass to
+a subsequence on which these endpoints and the intervening star
+labels converge. The limiting star contains both the point limit
+and an endpoint limit $P$ as above. If the two limits coincide
+the point lies in $\sigma S_y$ already. If they differ the star
+is a nonsingleton, so it must be $\sigma S_y$ by uniqueness at
+$P$. This proves the assertion for all portions since their
+number is bounded.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:projection}]
+Each limiting star lies in an open hemisphere with horizontal
+centre. Eventually the whole corresponding portion lies there,
+since otherwise points outside would accumulate outside. Replace
+each portion by the short arc joining its endpoints in this
+hemisphere. The longitude increment is unchanged because it is
+a difference in one branch. The limiting endpoints lie in the
+star, so the limiting short arc exists and belongs to it by
+spherical convexity. Its increment is the limit of the increments.
+We obtain a closed curve of winding number one consisting of at
+most five arcs, each in a star.
+
+Delete constant arcs and merge consecutive portions with identical
+labels, also across the starting point. One star alone has a
+longitude branch and cannot wind. Otherwise the remaining labels
+alternate signs by Lemma~\ref{lem:stars}, so their number is two
+or four. With two, both junctions are the same unique intersection
+point and each portion has zero increment. With four, let $A$ be
+the vertices of the positive labels and $B$ those of the negative
+labels, ignoring repetitions within each part. Every positive
+label is consecutive to every negative one, so $|a-b|=1$ for all
+$a\in A$, $b\in B$ and the junctions are the directions $a-b$.
+
+By \eqref{eq:sep} there is a horizontal vector with strictly
+positive dot product with all these directions. Each portion
+can again be replaced within its star by the short arc between
+its endpoints with no change of increment. All four short arcs
+then lie in the common open hemisphere given by that vector.
+The winding number is zero, the final contradiction.
+\end{proof}
+
+\section*{Disclosure}
+Siyuan Li organized the research and set the goals and acceptance
+criteria.
+OpenAI Codex with GPT models developed the proofs, wrote the
+manuscript and conducted the internal reviews.
+There has been no independent human verification. We make no
+priority claim.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Chen}
+J.~Chen, \emph{Horizontal illumination of shadow boundaries of
+three-dimensional bodies of constant width}, 25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25617473}{doi:10.5281/zenodo.25617473}.
+
+\bibitem{Damte}
+A.~Damte, \emph{The planar-contact case of Borsuk's five-piece bound
+in four dimensions}, 19 December 2026.
+\href{https://doi.org/10.5281/zenodo.25415688}{Zenodo 25415688},
+\texttt{GeometryBridge.lean}, line~144.
+
+\bibitem{D1}
+G.~Dam\'asdi, \emph{Geometric realizations with strong self-duality.
+Part I. Non-bipartite quadrangulations of the projective plane and
+strongly involutive self-dual graphs},
+\href{https://arxiv.org/abs/2610.06300v1}{arXiv:2610.06300v1} (2026).
+
+\bibitem{D2}
+G.~Dam\'asdi, \emph{Geometric realizations with strong self-duality.
+Part II. Diameter graphs, Reuleaux polyhedra, and thrackles},
+\href{https://arxiv.org/abs/2610.06340v1}{arXiv:2610.06340v1} (2026).
+
+\bibitem{KS}
+T.~Kaiser and M.~Stehl\'ik, \emph{Colouring quadrangulations of
+projective spaces},
+\href{https://arxiv.org/abs/1310.5875v2}{arXiv:1310.5875v2} (2014).
+
+\bibitem{Kol}
+D.~Ko\l odziejczyk, \emph{Some remarks on the Borsuk conjecture},
+Comment. Math. \textbf{28} (1988), 77--86.
+doi:10.14708/cm.v28i1.6221.
+\href{https://bibliotekanauki.pl/articles/746042.pdf}{Scanned original}.
+
+\bibitem{Kolp}
+A.~Kolpakov, \emph{Sharp Borsuk partitions of projector images and
+bounds for arbitrary sets},
+\href{https://hexagonmath.org/pdf/2612.08201v2}{Hexagon 2612.08201v2}
+(2026).
+
+\bibitem{Kost}
+A.~Kostochka, \emph{Coloring}, Math 581, Lecture 15 (2023),
+\href{https://kostochk.web.illinois.edu/math581/581Lec15-F23.pdf}{slides 7--12}.
+
+\bibitem{Kup}
+A.~Kupavskii, \emph{Diameter graphs in $\R^4$},
+\href{https://arxiv.org/abs/1306.3910v2}{arXiv:1306.3910v2} (2014).
+
+\bibitem{LO}
+G.~L\'opez-Campos and D.~Oliveros, \emph{On the Borsuk number
+of shadow boundaries},
+\href{https://arxiv.org/abs/2612.00866v1}{arXiv:2612.00866v1} (2026).
+
+\bibitem{LOR}
+G.~L\'opez-Campos, D.~Oliveros and J.~L.~Ram\'irez Alfons\'in,
+\emph{Borsuk and V\'azsonyi problems through Reuleaux polyhedra},
+European J. Combin. \textbf{130} (2025), 104215.
+References to numbered results and pages follow
+\href{https://arxiv.org/abs/2308.03889v2}{arXiv:2308.03889v2}.
+
+\bibitem{Pull}
+A.~R.~Pullagurla, \emph{Three-arc covers of shadow boundaries of
+constant-width bodies in three dimensions}, version 1, 5 December 2026.
+\href{https://doi.org/10.5281/zenodo.24853617}{doi:10.5281/zenodo.24853617}.
+
+\bibitem{Swan}
+K.~J.~Swanepoel, \emph{A new proof of V\'azsonyi's conjecture},
+J. Combin. Theory Ser. A \textbf{115} (2008), 888--892.
+\href{https://doi.org/10.1016/j.jcta.2007.08.006}{doi:10.1016/j.jcta.2007.08.006}.
+See \href{https://arxiv.org/abs/0705.0606v1}{arXiv:0705.0606v1}.
+
+\bibitem{Yeh}
+H.-G.~Yeh, \emph{Circular colorings, orientations, and weighted digraphs},
+\href{https://arxiv.org/abs/math/0701117v1}{arXiv:math/0701117v1} (2007).
+\end{thebibliography}
+\end{document}
